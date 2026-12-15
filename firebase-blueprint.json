@@ -1,0 +1,395 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user health profile, daily targets, and body metrics.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name."
+        },
+        "email": {
+          "type": "string",
+          "description": "User email address (owner-only PII)."
+        },
+        "stepGoal": {
+          "type": "integer",
+          "description": "Daily step goal (1000-100000)."
+        },
+        "activeCalorieGoal": {
+          "type": "integer",
+          "description": "Daily active calories burned goal (100-10000)."
+        },
+        "waterGoalMl": {
+          "type": "integer",
+          "description": "Daily water hydration target in milliliters (500-10000)."
+        },
+        "nutritionCalorieGoal": {
+          "type": "integer",
+          "description": "Daily nutrition calorie intake target (800-10000)."
+        },
+        "proteinGoalG": {
+          "type": "integer",
+          "description": "Daily protein target in grams (20-500)."
+        },
+        "carbsGoalG": {
+          "type": "integer",
+          "description": "Daily carbohydrates target in grams (20-800)."
+        },
+        "fatGoalG": {
+          "type": "integer",
+          "description": "Daily fat target in grams (10-300)."
+        },
+        "sleepGoalMinutes": {
+          "type": "integer",
+          "description": "Daily sleep target in minutes (180-960)."
+        },
+        "heightCm": {
+          "type": "integer",
+          "description": "User height in centimeters (80-260)."
+        },
+        "weightKg": {
+          "type": "number",
+          "description": "User weight in kilograms (20-350)."
+        },
+        "strideLengthCm": {
+          "type": "integer",
+          "description": "Average stride length in centimeters for distance calculation (30-150)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on create."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on create/update."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "email",
+        "stepGoal",
+        "activeCalorieGoal",
+        "waterGoalMl",
+        "nutritionCalorieGoal",
+        "proteinGoalG",
+        "carbsGoalG",
+        "fatGoalG",
+        "sleepGoalMinutes",
+        "heightCm",
+        "weightKg",
+        "strideLengthCm",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DailySummary": {
+      "title": "DailySummary",
+      "description": "Daily steps (hardware sensor + manual) and water intake totals keyed by yyyy-MM-dd.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "Calendar day key in yyyy-MM-dd format."
+        },
+        "sensorSteps": {
+          "type": "integer",
+          "description": "Steps recorded by hardware step sensor for this day (0-200000)."
+        },
+        "manualSteps": {
+          "type": "integer",
+          "description": "Manually added steps for this day (0-200000)."
+        },
+        "waterMl": {
+          "type": "integer",
+          "description": "Total water consumed in milliliters for this day (0-20000)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on create."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on create/update."
+        }
+      },
+      "required": [
+        "userId",
+        "dateKey",
+        "sensorSteps",
+        "manualSteps",
+        "waterMl",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WorkoutEntry": {
+      "title": "WorkoutEntry",
+      "description": "Logged or live-timed workout session with active calories burned.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "Calendar day key in yyyy-MM-dd format."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["RUNNING", "WALKING", "CYCLING", "STRENGTH", "HIIT", "YOGA", "SWIMMING"],
+          "description": "Workout category."
+        },
+        "title": {
+          "type": "string",
+          "description": "Workout session title (1-80 chars)."
+        },
+        "durationMinutes": {
+          "type": "integer",
+          "description": "Session duration in minutes (1-1440)."
+        },
+        "caloriesBurned": {
+          "type": "integer",
+          "description": "Estimated active calories burned (0-10000)."
+        },
+        "distanceKm": {
+          "type": "number",
+          "description": "Distance covered in kilometers (0-500)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on create."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on create/update."
+        }
+      },
+      "required": [
+        "userId",
+        "dateKey",
+        "type",
+        "title",
+        "durationMinutes",
+        "caloriesBurned",
+        "distanceKm",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MealEntry": {
+      "title": "MealEntry",
+      "description": "Logged nutrition meal entry with calories and macronutrients.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "Calendar day key in yyyy-MM-dd format."
+        },
+        "mealType": {
+          "type": "string",
+          "enum": ["BREAKFAST", "LUNCH", "DINNER", "SNACK"],
+          "description": "Meal category."
+        },
+        "name": {
+          "type": "string",
+          "description": "Meal name (1-80 chars)."
+        },
+        "calories": {
+          "type": "integer",
+          "description": "Meal calories (0-10000)."
+        },
+        "proteinG": {
+          "type": "integer",
+          "description": "Protein in grams (0-500)."
+        },
+        "carbsG": {
+          "type": "integer",
+          "description": "Carbohydrates in grams (0-1000)."
+        },
+        "fatG": {
+          "type": "integer",
+          "description": "Fat in grams (0-500)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on create."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on create/update."
+        }
+      },
+      "required": [
+        "userId",
+        "dateKey",
+        "mealType",
+        "name",
+        "calories",
+        "proteinG",
+        "carbsG",
+        "fatG",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SleepLog": {
+      "title": "SleepLog",
+      "description": "Nightly sleep duration, quality score, and restfulness record.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "Calendar day key in yyyy-MM-dd format."
+        },
+        "bedtimeLabel": {
+          "type": "string",
+          "description": "Formatted bedtime label e.g. 22:45 (1-20 chars)."
+        },
+        "wakeTimeLabel": {
+          "type": "string",
+          "description": "Formatted wake time label e.g. 06:45 (1-20 chars)."
+        },
+        "durationMinutes": {
+          "type": "integer",
+          "description": "Total sleep duration in minutes (1-1440)."
+        },
+        "qualityScore": {
+          "type": "integer",
+          "description": "Sleep quality rating from 1 to 5."
+        },
+        "restfulnessTag": {
+          "type": "string",
+          "enum": ["DEEP", "RESTED", "FAIR", "INTERRUPTED"],
+          "description": "Restfulness descriptor."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional sleep notes (0-300 chars)."
+        },
+        "analyzerSession": {
+          "type": "boolean",
+          "description": "Whether this log was recorded by the background Sleep Analyzer."
+        },
+        "sleepScore": {
+          "type": "integer",
+          "description": "Overall calculated sleep score (0-100)."
+        },
+        "efficiencyPercent": {
+          "type": "integer",
+          "description": "Sleep efficiency percentage (0-100)."
+        },
+        "fallAsleepMinutes": {
+          "type": "integer",
+          "description": "Estimated minutes taken to fall asleep (0-300)."
+        },
+        "awakeMinutes": {
+          "type": "integer",
+          "description": "Minutes spent awake during session (0-1440)."
+        },
+        "remMinutes": {
+          "type": "integer",
+          "description": "Minutes spent in REM sleep (0-1440)."
+        },
+        "lightMinutes": {
+          "type": "integer",
+          "description": "Minutes spent in light sleep (0-1440)."
+        },
+        "deepMinutes": {
+          "type": "integer",
+          "description": "Minutes spent in deep sleep (0-1440)."
+        },
+        "snoreEvents": {
+          "type": "integer",
+          "description": "Detected loud sound or snore events (0-5000)."
+        },
+        "avgNoiseDb": {
+          "type": "integer",
+          "description": "Average ambient room noise in dB (0-130)."
+        },
+        "peakNoiseDb": {
+          "type": "integer",
+          "description": "Peak ambient sound level in dB (0-130)."
+        },
+        "movementEvents": {
+          "type": "integer",
+          "description": "Count of significant movement/tossing events (0-5000)."
+        },
+        "hypnogram": {
+          "type": "array",
+          "description": "Bounded timeline of sleep stages (0=Deep, 1=Light, 2=REM, 3=Awake, max 96 points)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on create."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on create/update."
+        }
+      },
+      "required": [
+        "userId",
+        "dateKey",
+        "bedtimeLabel",
+        "wakeTimeLabel",
+        "durationMinutes",
+        "qualityScore",
+        "restfulnessTag",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private owner-only health profile and daily targets."
+    },
+    "/users/{userId}/dailySummaries/{dateKey}": {
+      "schema": { "$ref": "#/entities/DailySummary" },
+      "description": "Daily steps and water intake summaries keyed by yyyy-MM-dd."
+    },
+    "/users/{userId}/workouts/{workoutId}": {
+      "schema": { "$ref": "#/entities/WorkoutEntry" },
+      "description": "Logged and live-timed workouts for the user."
+    },
+    "/users/{userId}/meals/{mealId}": {
+      "schema": { "$ref": "#/entities/MealEntry" },
+      "description": "Logged meals with calorie and macronutrient breakdown."
+    },
+    "/users/{userId}/sleepLogs/{sleepId}": {
+      "schema": { "$ref": "#/entities/SleepLog" },
+      "description": "Nightly sleep duration and recovery quality logs."
+    }
+  }
+}

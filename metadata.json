@@ -1,0 +1,6 @@
+{
+  "name": "VitalPulse",
+  "description": "Full-featured health and vitality tracker with glowing activity rings, live step sensing, hydration, workouts, nutrition, sleep logs, dark/light themes, and cloud sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
